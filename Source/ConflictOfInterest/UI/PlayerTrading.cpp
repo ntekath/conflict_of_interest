@@ -211,7 +211,7 @@ void UCoIPlayerHUD::RefreshTrading()
         const auto *O = Find(P.Orders, Id(TEXT("trade.offer")));
         if (!PublicOrder(P, O))
         {
-            Empty(Body, TEXT("Kein aktuelles Angebot ausgewählt oder Angebot nicht mehr verfügbar."));
+            Empty(Body, TEXT("Kein aktuelles Angebot ausgewählt oder die ausgewählte Offerte ist nicht mehr offen/verfügbar. Sie kann ausgeführt, zurückgezogen oder abgelaufen sein. Aktuelle Angebote prüfen."));
             Button(Body, TEXT("Aktuelle Angebote öffnen"), TEXT("tradeTab|offers"));
             return;
         }
@@ -223,6 +223,7 @@ void UCoIPlayerHUD::RefreshTrading()
         Text(Body, TEXT("Tatsächlicher Quell-/Handelsort: ") + Store(O->StorageId));
         Text(Body, TEXT("Preislimit: ") + Display::Money(O->LimitCentsPerKg) + TEXT(" / kg · offen: ") +
                        Display::Quantity(O->RemainingKg));
+        Text(Body,TEXT("Gültig für weitere ")+Display::Duration(FMath::Max(0LL,O->ExpiresStep-P.Hour))+TEXT(" · Preis und Abholort fest; Verfügbarkeit wird bei Ausführung geprüft."),11);
         Choice(Body, TEXT("trade.purpose"), TEXT("Verwendung · kein Weiterverkauf erforderlich"),
                {{TEXT("production"), TEXT("Eigene Produktion versorgen")},
                 {TEXT("restock"), TEXT("Bestände auffüllen")},
@@ -268,15 +269,20 @@ void UCoIPlayerHUD::RefreshTrading()
             Text(Body, (B.Side == TEXT("buy") ? TEXT("Gekauft: ") : TEXT("Verkauft: ")) +
                            Display::Quantity(B.FilledKg) + TEXT(" / beauftragt ") + Display::Quantity(B.RequestedKg) +
                            TEXT(" · gebucht ") + Display::Money(B.SettledCents));
+            const auto *Order = Find(P.Orders, B.OrderId);
             Text(Body,
                  TEXT("Marktauftrag: ") + Status(B.OrderStatus) + TEXT(" · Restmenge ") +
-                     Display::Quantity(B.RequestedKg - B.FilledKg),
+                     Display::Quantity(Order ? Order->RemainingKg : FMath::Max(0LL,B.RequestedKg - B.FilledKg)),
                  12);
             if (!B.LastReason.IsEmpty())
                 Text(Body, TEXT("Letzter Fehler: ") + B.LastReason, 12);
-            const auto *Order = Find(P.Orders, B.OrderId);
+            if(Order && Order->WithdrawnKg)
+                Text(Body,TEXT("Wegen Verderb zurückgezogen: ")+Display::Quantity(Order->WithdrawnKg),11);
             if (Order && Order->Status == TEXT("open"))
+            {
+                Text(Body,TEXT("Festes Preislimit: ")+Display::Money(Order->LimitCentsPerKg)+TEXT(" / kg · Restgültigkeit ")+Display::Duration(FMath::Max(0LL,Order->ExpiresStep-P.Hour)),11);
                 Button(Body, TEXT("Restauftrag stornieren …"), TEXT("cancelOrder|") + B.OrderId);
+            }
             if (B.Side == TEXT("buy") && B.FilledKg)
             {
                 const auto *Stock = P.Stocks.FindByPredicate(
@@ -323,7 +329,10 @@ void UCoIPlayerHUD::RefreshTrading()
                 Text(Body, Good(O.GoodId) + TEXT(" · ") + Store(O.StorageId) + TEXT(" · ") + Status(O.Status) +
                                TEXT(" · Rest ") + Display::Quantity(O.RemainingKg));
                 if (O.Status == TEXT("open"))
+                {
+                    Text(Body,TEXT("Festes Preislimit: ")+Display::Money(O.LimitCentsPerKg)+TEXT(" / kg · Restgültigkeit ")+Display::Duration(FMath::Max(0LL,O.ExpiresStep-P.Hour)),11);
                     Button(Body, TEXT("Restauftrag stornieren …"), TEXT("cancelOrder|") + O.Id);
+                }
             }
         if (!Other)
             Empty(Body, TEXT("Keine weiteren eigenen Aufträge. Betriebs- und Lieferregeln bleiben eigenständige "
@@ -363,7 +372,7 @@ void UCoIPlayerHUD::RefreshTrading()
                            Display::Quantity(O.RemainingKg));
             Text(Body, TEXT("Physischer Ort: ") + Store(O.StorageId));
             Text(Body, TEXT("Anbieter / Käufer: ") + (C ? C->Name : TEXT("Nicht verfügbar")), 12);
-            Text(Body, TEXT("Offen bis ") + Time(O.ExpiresStep) + TEXT(" · Ausführung prüft aktuellen Zustand"), 11);
+            Text(Body, TEXT("Status: offen · Restgültigkeit ")+Display::Duration(FMath::Max(0LL,O.ExpiresStep-P.Hour))+TEXT(" · offen bis ") + Time(O.ExpiresStep) + TEXT(" · Ausführung prüft aktuellen Zustand"), 11);
             Button(Body, TEXT("Handel planen"), TEXT("tradePlan|") + O.Id, true);
         }
     if (!Count)

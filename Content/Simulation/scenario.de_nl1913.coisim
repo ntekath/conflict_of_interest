@@ -15515,7 +15515,7 @@
     "DecisionHours": 6,
     "DemandHours": 24,
     "CostsHours": 24,
-    "OrderLifetimeHours": 12,
+    "OrderLifetimeHours": 24,
     "PickupGraceHours": 24,
     "RentalCentsPerPointDay": 1,
     "MaxOrderKg": 100000,

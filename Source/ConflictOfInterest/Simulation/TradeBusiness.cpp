@@ -120,7 +120,7 @@ bool FSimulation::BusinessTransport(const FCommand &C, FString &E)
         return false;
     }
     const auto *Order = Find(State.Orders, B->OrderId);
-    const int64 Bought = Order ? Order->OriginalKg - Order->RemainingKg : B->FilledKg;
+    const int64 Bought = Order ? Order->OriginalKg - Order->RemainingKg - Order->WithdrawnKg : B->FilledKg;
     int32 TotalLegs = 0;
     for (const auto &Row : State.Businesses)
         TotalLegs += Row.Legs.Num();
@@ -165,7 +165,7 @@ void FSimulation::ReconcileBusinesses()
     {
         if (const auto *O = Find(State.Orders, B.OrderId))
         {
-            B.FilledKg = O->OriginalKg - O->RemainingKg;
+            B.FilledKg = O->OriginalKg - O->RemainingKg - O->WithdrawnKg;
             B.OrderStatus = O->Status;
         }
         for (auto &L : B.Legs)
@@ -226,7 +226,7 @@ bool FSimulation::ValidateBusinesses(FString &E) const
         }
         else if (!O || O->ActorId != B.OwnerId || O->StorageId != B.StorageId || O->GoodId != B.GoodId ||
                  O->Side != B.Side || O->Status != B.OrderStatus || O->OriginalKg != B.RequestedKg ||
-                 O->OriginalKg - O->RemainingKg != B.FilledKg)
+                 O->OriginalKg - O->RemainingKg - O->WithdrawnKg != B.FilledKg)
             return Fail();
         int64 Linked = 0;
         for (const auto &L : B.Legs)

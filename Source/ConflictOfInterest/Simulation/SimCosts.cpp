@@ -13,8 +13,13 @@ void FSimulation::Costs(int64 H) {
 void FSimulation::Spoil() {
  for(int32 Index=0;Index<State.Inventories.Num();++Index){auto& I=State.Inventories[Index];int64 Rate=Find(Scenario.Definitions.Goods,I.GoodId)->SpoilPartsPerMillionPerDay;if(!Rate||!I.QuantityKg)continue;
   I.SpoilRemainder+=I.QuantityKg*Rate;int64 Lost=I.SpoilRemainder/24000000;I.SpoilRemainder%=24000000;if(!Lost)continue;
+  // Withdraw only spoilage not covered by unreserved stock, newest offer first.
+  int64 Shortfall=FMath::Max(0LL,Lost-(I.QuantityKg-I.ReservedKg));
+  for(int32 OI=State.Orders.Num()-1;OI>=0&&Shortfall>0;--OI){auto& O=State.Orders[OI];if(O.Status!=TEXT("open")||O.Side!=TEXT("sell")||O.ActorId!=I.OwnerId||O.StorageId!=I.StorageId||O.GoodId!=I.GoodId)continue;
+   const int64 Drop=FMath::Min(Shortfall,O.ReservedKg);O.RemainingKg-=Drop;O.ReservedKg-=Drop;O.WithdrawnKg+=Drop;I.ReservedKg-=Drop;Shortfall-=Drop;if(!O.RemainingKg)O.Status=TEXT("spoilage");
+   if(O.ActorId==Session.PlayerCompanyId)PlayerEvent(TEXT("order"),O.Id,TEXT("Verkaufsrestmenge wegen Verderb reduziert; Preis und Priorität der verbleibenden Offerte bleiben erhalten."));}
   // Cancel reservations that would otherwise refer to lost physical stock, before applying spoilage.
-  if(Lost>I.QuantityKg-I.ReservedKg){for(auto& O:State.Orders)if(O.Status==TEXT("open")&&O.Side==TEXT("sell")&&O.ActorId==I.OwnerId&&O.StorageId==I.StorageId&&O.GoodId==I.GoodId)CancelOrder(O.Id,O.ActorId,TEXT("spoilage"));
+  if(Lost>I.QuantityKg-I.ReservedKg){
    for(auto& J:State.Transports)if(J.Status==TEXT("planned")&&J.SourceInventoryId==I.Id){CancelTransport(J.Id,J.OwnerId);if(J.OwnerId==Session.PlayerCompanyId)PlayerEvent(TEXT("transport"),J.Id,TEXT("Geplanter Transport wegen Verderb der Quellware aufgehoben. Reservierungen wurden freigegeben; verbliebene Ware bleibt im Quelllager."));}
    for(auto& R:State.Reservations)if(R.Active&&R.InventoryId==I.Id){FCommand C;C.Kind=ECommandKind::Release;C.Resources=R;FString Error;Apply(C,Error);}
   }

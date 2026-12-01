@@ -152,10 +152,11 @@ struct FOperatingRule {FString Id,OwnerId,RecipeId;bool Explicit=false,Enabled=f
 struct FOperatingStatus {FString Id,Cause;int64 NextDecisionHour=0,BudgetWindow=0,SpentCents=0;COI_RECORD(COI_F(Id);COI_F(Cause);COI_F(NextDecisionHour);COI_F(BudgetWindow);COI_F(SpentCents);)};
 struct FMarketOrder
 {
+ int64 WithdrawnKg=0;FString ReplacesOrderId,ReplacedByOrderId;
  int64 AccountingMarkupPermille=200,AccountingPriceVersion=0;
  FString RuleId;FString Id,ActorId,MarketId,CityId,StorageId,GoodId,Side,Status;
  int64 OriginalKg=0,RemainingKg=0,LimitCentsPerKg=0,Sequence=0,CreatedStep=0,ExpiresStep=0,ReservedCents=0,ReservedKg=0;
- COI_RECORD(COI_O(AccountingMarkupPermille);COI_O(AccountingPriceVersion);COI_O(RuleId);COI_F(Id);COI_F(ActorId);COI_F(MarketId);COI_F(CityId);COI_F(StorageId);COI_F(GoodId);COI_F(Side);COI_F(Status);COI_F(OriginalKg);COI_F(RemainingKg);COI_F(LimitCentsPerKg);COI_F(Sequence);COI_F(CreatedStep);COI_F(ExpiresStep);COI_F(ReservedCents);COI_F(ReservedKg);)
+ COI_RECORD(COI_O(WithdrawnKg);COI_O(ReplacesOrderId);COI_O(ReplacedByOrderId);COI_O(AccountingMarkupPermille);COI_O(AccountingPriceVersion);COI_O(RuleId);COI_F(Id);COI_F(ActorId);COI_F(MarketId);COI_F(CityId);COI_F(StorageId);COI_F(GoodId);COI_F(Side);COI_F(Status);COI_F(OriginalKg);COI_F(RemainingKg);COI_F(LimitCentsPerKg);COI_F(Sequence);COI_F(CreatedStep);COI_F(ExpiresStep);COI_F(ReservedCents);COI_F(ReservedKg);)
 };
 struct FTrade
 {

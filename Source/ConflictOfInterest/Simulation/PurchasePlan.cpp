@@ -127,7 +127,7 @@ void FSimulation::ProgressPurchases()
         if (!I.Enabled || (I.Phase != TEXT("awaiting_purchase") && I.Phase != TEXT("ready")))
             continue;
         const auto *O = Find(State.Orders, B.OrderId);
-        const int64 Bought = O ? O->OriginalKg - O->RemainingKg : B.FilledKg;
+        const int64 Bought = O ? O->OriginalKg - O->RemainingKg - O->WithdrawnKg : B.FilledKg;
         if (I.Phase == TEXT("awaiting_purchase"))
         {
             if (Bought > 0)

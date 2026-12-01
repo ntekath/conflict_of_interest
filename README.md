@@ -4,7 +4,7 @@
 
 Spielbeginn 01.01.1913. Neue geografische Zielvorgabe: **Deutschland/Niederlande 1913**.
 Verbindlicher Entwurf: [Entwicklungsauftrag](Docs_DevelopmentBrief.md).
-Umgesetzt: **AP01 bis AP09.5b, UI01–UI03 sowie UI05–UI09 und MAP01 bis MAP05**.
+Umgesetzt: **AP01 bis AP09.5c, UI01–UI03 sowie UI05–UI09 und MAP01 bis MAP05**.
 [MAP01](Docs/MAP01.md) legt 50 Regionen/Hubs, Quellen, Gewässer und die Integrationsfolge fest.
 Standard ist jetzt das [MAP03-Wirtschaftsszenario Deutschland/Niederlande](Docs/MAP03.md) mit 50 Regionen/Hubs, 150 Haushaltsgruppen und drei konfigurierbaren Startfirmen. Der Großer-Seen-US-Teststand bleibt separat als Regression spielbar.
 
@@ -103,7 +103,7 @@ Das [Spieler-HUD aus AP06](Docs/AP06.md) ersetzt das bisherige Diagnosepanel als
 
 [UI03](Docs/UI03.md): einklappbare Kartenanalyse und Anzeigeoptionen mit Filtererhalt, kompakte Tageslegende, ein kontextbezogenes Auswahlpanel und Region-zu-Stadt-Verknüpfung. Ein Testszenariohinweis ersetzt Dauertexte; UI-Flächen und offene Auswahllisten schützen vor versehentlicher Kartenbedienung.
 
-[AP09.4](Docs/AP09.4.md): durchgängige Waren-/Herstell-/Frachtkosten, realisierte Kalender-Monatsergebnisse und aufschlagsbasierte neue Verkaufspreise. Markt-/Ladenverkäufe werden mit Prozentaufschlag gesteuert; Einkaufslimits und feste Lieferverträge behalten ihren Zweck. AP09.4 führte Save-Version **6** ein; aktuell gilt **Version 14** aus AP09.5b. Alte Partien werden während der Entwicklung nicht migriert. 73 Tests und ein 40-Tage-Monatsabgleich prüfen den Kostenfluss; keine garantierten Gewinne oder Geld-/Warenzugaben.
+[AP09.4](Docs/AP09.4.md): durchgängige Waren-/Herstell-/Frachtkosten, realisierte Kalender-Monatsergebnisse und aufschlagsbasierte neue Verkaufspreise. Markt-/Ladenverkäufe werden mit Prozentaufschlag gesteuert; Einkaufslimits und feste Lieferverträge behalten ihren Zweck. AP09.4 führte Save-Version **6** ein; aktuell gilt **Version 15** aus AP09.5c. Alte Partien werden während der Entwicklung nicht migriert. 73 Tests und ein 40-Tage-Monatsabgleich prüfen den Kostenfluss; keine garantierten Gewinne oder Geld-/Warenzugaben.
 
 [AP09.5](Docs/AP09.5.md): gemeinsame Bankbilanz auf vorhandenen Konten, geprüfte Kreditanträge, automatische Tilgung/Zinsen, finanzierte Banklöhne und Betrieb, Rückstände und getrennte Abschreibungen. Save-Version 8 ohne Migration; 89 Tests und ein 41-Tage-Europa-Lauf. Öffentliche Einkommen/Staatshaushalt folgen AP09.5a.
 
@@ -123,4 +123,6 @@ Das [Spieler-HUD aus AP06](Docs/AP06.md) ersetzt das bisherige Diagnosepanel als
 
 [UI09](Docs/UI09.md): geführter Kauf mit anschließender Lieferung, ehrliche Kosten-/Mietannahmen, tatsächliche Teilmengen, gespeicherter Abholbedarf und Transportwiederholung ohne erneuten Kauf. Historischer UI09-Stand: **Save-Version 13**, keine Migration.
 
-[AP09.5b](Docs/AP09.5b.md): Standardgebäude ohne Grundstücksslots, Spezialressourcen mit sichtbaren Nutzungs-/Reservierungsmengen und weiterhin atomarer Baufinanzierung. **Aktuelle Save-Version 14**, keine Migration.
+[AP09.5b](Docs/AP09.5b.md): Standardgebäude ohne Grundstücksslots, Spezialressourcen mit sichtbaren Nutzungs-/Reservierungsmengen und weiterhin atomarer Baufinanzierung. Historischer AP09.5b-Stand: **Save-Version 14**, keine Migration.
+
+[AP09.5c](Docs/AP09.5c.md): stabile 24-Stunden-Offerten, 6-Stunden-Planung, korrekte Teilmengen/Verderbsrückzüge, verknüpfte neue Preispriorität und getrennte Diagnose. **Aktuelle Save-Version 15**, keine Migration.

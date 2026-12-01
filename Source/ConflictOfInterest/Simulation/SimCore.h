@@ -19,6 +19,7 @@ struct FCommandResult { int64 Sequence=0,Step=0; bool Accepted=false; FString Re
 struct FRegionProposal { int32 Index=0; int64 Step=0; uint32 Random=0; };
 struct FDiagnostics
 {
+ int64 MarketCreated=0,MarketCancelled=0,PlanningPasses=0,SnapshotCount=0;
  double CommandsMicros=0,CalculateMicros=0,CommitMicros=0,AggregateMicros=0,StepMicros=0,FrameMicros=0,SnapshotMicros=0;
  int64 BacklogSteps=0,PendingCommands=0,StepsThisFrame=0,ThrottledFrames=0;
  double ActualHoursPerSecond=0; bool BudgetLimited=false;

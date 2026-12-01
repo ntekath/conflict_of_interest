@@ -129,7 +129,7 @@ bool FSimulation::RunStep()
   for(const auto& P:Proposals){auto& Region=State.Regions[P.Index];Region.LastProcessedStep=P.Step;Region.DiagnosticRandom=P.Random;}
   State.Step=Next;++Version;Diagnostics.CommitMicros=Micros()-T;
  }
- ReconcileBusinesses();Aggregate();Diagnostics.StepMicros=Micros()-Begin;Diagnostics.PendingCommands=Pending.Num();return true;
+ if(Scenario.Economy.Stage>=2)ExpireOrders();ReconcileBusinesses();Aggregate();Diagnostics.StepMicros=Micros()-Begin;Diagnostics.PendingCommands=Pending.Num();return true;
 }
 bool FSimulation::StepOnce(){if(!RunStep())return false;Publish();return true;}
 void FSimulation::Advance(int64 RealMicros,int32 Speed,bool Paused)
@@ -176,7 +176,7 @@ void FSimulation::Aggregate()
 }
 void FSimulation::Publish()
 {
- TRACE_CPUPROFILER_EVENT_SCOPE(CoI_PublishSnapshot);double T=Micros();FSnapshot New;
+ TRACE_CPUPROFILER_EVENT_SCOPE(CoI_PublishSnapshot);double T=Micros();++Diagnostics.SnapshotCount;FSnapshot New;
  New.Generation=Generation;New.Version=Version;New.Step=State.Step;New.Regions=State.Regions;New.Countries=State.Countries;
  FDateTime Start;FDateTime::ParseIso8601(*(Scenario.StartDate+TEXT("T00:00:00Z")),Start);New.Date=(Start+FTimespan::FromHours((double)State.Step*Scenario.Settings.HoursPerStep)).ToString(TEXT("%d.%m.%Y %H:%M"));
  for(const auto& C:State.Countries){New.Population+=C.Population;New.Employed+=C.Employed;}

@@ -167,6 +167,9 @@ bool FSimulation::ChangeOperatingRule(const FOperatingRule &R, FString &E)
         E = TEXT("Betriebszustand fehlt.");
         return false;
     }
+    auto Comparable=*Existing;for(auto& G:Comparable.Goods)if(const auto* New=R.Goods.FindByPredicate([&](const FStockRule& X){return X.GoodId==G.GoodId;}))G.AccountingMarkupPermille=New->AccountingMarkupPermille;
+    if(OperatingEnabled(R)==OperatingEnabled(*Existing)){Comparable.Explicit=R.Explicit;Comparable.Enabled=R.Enabled;}FFingerprint A,B;A.Write(Comparable);B.Write(R);
+    if(A.Finish()==B.Finish()){*Existing=R;E=TEXT("Aufschlag übernommen: bestehende Offerten behalten Preis und Gültigkeit; neue/erneuerte Offerten nutzen den neuen Aufschlag.");return true;}
     const auto *Plant = Find(State.Facilities, R.Id);
     const FString StoreId = Plant ? Plant->StorageId : R.Id;
     // A plant and its warehouse can protect the same physical stock. Reconcile their automatic orders together
@@ -203,6 +206,9 @@ bool FSimulation::OperatingOrder(const FString &Actor, const FString &Store, con
         Error = TEXT("Physisches Lager fehlt.");
         return false;
     }
+    for(const auto& Existing:State.Orders)if(Existing.Status==TEXT("open")&&Existing.ActorId==Actor&&Existing.StorageId==Store&&Existing.GoodId==Good&&Existing.Side==Side){Error.Empty();return true;}
+    FString Previous;int64 PreviousSequence=0;
+    for(const auto& Old:State.Orders)if(Old.ActorId==Actor&&Old.StorageId==Store&&Old.GoodId==Good&&Old.Side==Side&&Old.RuleId==RuleId&&Old.Status!=TEXT("open")&&Old.ReplacedByOrderId.IsEmpty()&&Old.Sequence>PreviousSequence){Previous=Old.Id;PreviousSequence=Old.Sequence;}
     FMarketOrder O;
     O.Id = FString::Printf(TEXT("auto.%lld"), State.OrderSequence + 1);
     O.ActorId = Actor;
@@ -217,10 +223,8 @@ bool FSimulation::OperatingOrder(const FString &Actor, const FString &Store, con
     if (!PlaceOrder(O, Error))
         return false;
     State.Orders.Last().RuleId = RuleId;
-    if (!RuleId.IsEmpty())
-        State.Orders.Last().ExpiresStep =
-            FMath::Min(State.Orders.Last().ExpiresStep,
-                       (State.EconomyHour / Scenario.Economy.RuleBudgetHours + 1) * Scenario.Economy.RuleBudgetHours);
+    if(!Previous.IsEmpty()){const FString NewId=State.Orders.Last().Id;State.Orders.Last().ReplacesOrderId=Previous;Find(State.Orders,Previous)->ReplacedByOrderId=NewId;}
+
     return true;
 }
 void FSimulation::OperatingService(int64 H)
@@ -231,9 +235,7 @@ void FSimulation::OperatingService(int64 H)
         if (H < Status->NextDecisionHour)
             continue;
         Status->NextDecisionHour = H + Scenario.Economy.DecisionHours;
-        for (auto &O : State.Orders)
-            if (O.Status == TEXT("open") && O.RuleId == R.Id)
-                CancelOrder(O.Id, R.OwnerId, TEXT("repriced"));
+        ++Diagnostics.PlanningPasses;
         if (Status->BudgetWindow != H / Scenario.Economy.RuleBudgetHours)
         {
             Status->BudgetWindow = H / Scenario.Economy.RuleBudgetHours;
@@ -451,8 +453,6 @@ bool FSimulation::ValidateOperatingRules(FString &E) const
         for (const auto &O : State.Orders)
             if (O.Status == TEXT("open") && O.RuleId == R.Id)
             {
-                if (O.ExpiresStep > (X->BudgetWindow + 1) * Scenario.Economy.RuleBudgetHours)
-                    return Fail(TEXT("Betriebsauftrag überschreitet Budgetperiode."));
                 if (O.Side == TEXT("buy"))
                     Held += O.ReservedCents;
             }

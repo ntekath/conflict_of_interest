@@ -156,11 +156,14 @@ bool FSimulation::ValidateSaveState(FString &E) const
         if (!P || !S || S->CityId != O.CityId || !Actor(O.ActorId) || !Find(D.Goods, O.GoodId) ||
             Find(D.Regions, P->RegionId)->MarketId != O.MarketId || (O.Side != TEXT("buy") && O.Side != TEXT("sell")) ||
             O.OriginalKg <= 0 || O.OriginalKg > Scenario.Economy.MaxOrderKg || O.RemainingKg < 0 ||
-            O.RemainingKg > O.OriginalKg || O.LimitCentsPerKg <= 0 ||
+            O.WithdrawnKg<0 || O.WithdrawnKg>O.OriginalKg || O.RemainingKg>O.OriginalKg-O.WithdrawnKg || (O.Side==TEXT("buy")&&O.WithdrawnKg) || O.LimitCentsPerKg <= 0 ||
             O.LimitCentsPerKg > Scenario.Economy.MaxPriceCents || O.Sequence <= 0 || O.Sequence > W.OrderSequence ||
             OrderSequences.Contains(O.Sequence) || O.CreatedStep < 0 || O.CreatedStep > H ||
             O.ExpiresStep <= O.CreatedStep)
             return Fail(O.Id);
+        if(O.ReplacesOrderId==O.Id||O.ReplacedByOrderId==O.Id)return Fail(O.Id);
+        if(const auto* Before=Find(W.Orders,O.ReplacesOrderId);Before&&(Before->ActorId!=O.ActorId||Before->StorageId!=O.StorageId||Before->GoodId!=O.GoodId||Before->Side!=O.Side||Before->Sequence>=O.Sequence||Before->ReplacedByOrderId!=O.Id))return Fail(O.Id);
+        if(const auto* After=Find(W.Orders,O.ReplacedByOrderId);After&&(After->ActorId!=O.ActorId||After->StorageId!=O.StorageId||After->GoodId!=O.GoodId||After->Side!=O.Side||After->Sequence<=O.Sequence||After->ReplacesOrderId!=O.Id))return Fail(O.Id);
         OrderSequences.Add(O.Sequence);
         if (O.Status == TEXT("open"))
         {

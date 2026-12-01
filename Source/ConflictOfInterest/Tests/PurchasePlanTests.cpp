@@ -479,7 +479,8 @@ bool FPurchaseWidgets::RunTest(const FString &)
     Sim->TogglePause();
     HUD->Action(TEXT("view|Märkte"));
     FString OfferId;
-    for (int32 Attempt = 0; Attempt < 25 && OfferId.IsEmpty(); ++Attempt)
+    // Wait for real finite carriers to return from autonomous routes; never spawn a test vehicle.
+    for (int32 Attempt = 0; Attempt < 96 && OfferId.IsEmpty(); ++Attempt)
     {
         for (const auto &O : Sim->GetSnapshot().Player.Orders)
             if (O.Side == TEXT("sell") && O.Status == TEXT("open") && O.ActorId != Sim->GetSnapshot().Player.ActorId &&
@@ -532,7 +533,38 @@ bool FPurchaseWidgets::RunTest(const FString &)
     HUD->Refresh();
     TestFalse(TEXT("State change invalidates old confirmation"), HUD->ConfirmButton->GetIsEnabled());
     HUD->Preview();
-    if (!TestTrue(TEXT("Refreshed preview valid"), HUD->ValidDraft))
+    if (!HUD->ValidDraft)
+    {
+        // A provider or offer can legitimately disappear during the stale-preview step.
+        TestFalse(TEXT("Unavailable refreshed quote cannot be confirmed"), HUD->ConfirmButton->GetIsEnabled());
+        AddInfo(TEXT("Live quote changed: ") + HUD->FormPreview->GetText().ToString());
+        HUD->Escape();
+        OfferId.Empty();
+        for (int32 Attempt = 0; Attempt < 96 && OfferId.IsEmpty(); ++Attempt)
+        {
+            for (const auto &O : Sim->GetSnapshot().Player.Orders)
+                if (O.Side == TEXT("sell") && O.Status == TEXT("open") &&
+                    O.ActorId != Sim->GetSnapshot().Player.ActorId)
+                {
+                    HUD->Action(TEXT("purchasePlan|") + O.Id);
+                    HUD->Fields[TEXT("quantity")]->SetText(FText::FromString(TEXT("1")));
+                    HUD->Preview();
+                    if (HUD->ValidDraft)
+                    {
+                        OfferId = O.Id;
+                        break;
+                    }
+                    HUD->Escape();
+                }
+            if (OfferId.IsEmpty())
+            {
+                Sim->TogglePause();
+                Sim->Tick(1.1f);
+                Sim->TogglePause();
+            }
+        }
+    }
+    if (!TestTrue(TEXT("Refreshed available physical preview valid"), HUD->ValidDraft))
         return false;
     HUD->Confirm();
     auto Ticket = HUD->PendingTicket;

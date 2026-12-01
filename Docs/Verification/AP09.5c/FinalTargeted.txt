@@ -1,0 +1,16 @@
+[2026.12.01-11.48.40:331][305]LogAutomationController: Display: Test Completed. Result={Success} Name={CarriedBuyChargedAtNewBudgetBoundary} Path={CoI.AP095c.CarriedBuyChargedAtNewBudgetBoundary}
+[2026.12.01-11.48.40:413][308]LogAutomationController: Display: Test Completed. Result={Success} Name={MarkupAffectsRenewedOffersAndKeepsPriority} Path={CoI.AP095c.MarkupAffectsRenewedOffersAndKeepsPriority}
+[2026.12.01-11.48.40:503][311]LogAutomationController: Display: Test Completed. Result={Success} Name={PartialCancelExactExpiryPauseAndSpeed} Path={CoI.AP095c.PartialCancelExactExpiryPauseAndSpeed}
+[2026.12.01-11.48.40:592][314]LogAutomationController: Display: Test Completed. Result={Success} Name={PlanningMeasurement} Path={CoI.AP095c.PlanningMeasurement}
+[2026.12.01-11.48.40:676][317]LogAutomationController: Display: Test Completed. Result={Success} Name={SpoilageShrinksSalesWithoutPhantomTrade} Path={CoI.AP095c.SpoilageShrinksSalesWithoutPhantomTrade}
+[2026.12.01-11.48.40:790][320]LogAutomationController: Display: Test Completed. Result={Success} Name={Autonomous96Hours} Path={CoI.Economy.Autonomous96Hours}
+[2026.12.01-11.48.42:988][323]LogAutomationController: Display: Test Completed. Result={Success} Name={EndToEndSnapshotFocusAndPerformance} Path={CoI.UI06.EndToEndSnapshotFocusAndPerformance}
+[2026.12.01-11.48.44:458][325]LogAutomationController: Display: Test Completed. Result={Success} Name={MenuFiltersPlanningLiveOffersAndNoDuplicateReads} Path={CoI.UI08.MenuFiltersPlanningLiveOffersAndNoDuplicateReads}
+[2026.12.01-11.48.44:614][328]LogAutomationController: Display: Test Completed. Result={Success} Name={PartialPurchaseTransportPersistenceAndRights} Path={CoI.UI08.PartialPurchaseTransportPersistenceAndRights}
+[2026.12.01-11.48.45:898][330]LogAutomationController: Display: Test Completed. Result={Success} Name={CombinedWaterOfferUsesFiniteFleet} Path={CoI.UI09.CombinedWaterOfferUsesFiniteFleet}
+[2026.12.01-11.48.56:281][332]LogAutomationController: Display: Test Completed. Result={Success} Name={GuidedFormNoFakeProfitStaleAndDuplicateConfirm} Path={CoI.UI09.GuidedFormNoFakeProfitStaleAndDuplicateConfirm}
+[2026.12.01-11.48.56:428][335]LogAutomationController: Display: Test Completed. Result={Success} Name={LiveStockTargetAndCarrierRejections} Path={CoI.UI09.LiveStockTargetAndCarrierRejections}
+[2026.12.01-11.48.56:504][338]LogAutomationController: Display: Test Completed. Result={Success} Name={PartialFillAndChangedQuoteControls} Path={CoI.UI09.PartialFillAndChangedQuoteControls}
+[2026.12.01-11.48.56:596][340]LogAutomationController: Display: Test Completed. Result={Success} Name={PurchaseThenDeliverySaveAndNoDuplicates} Path={CoI.UI09.PurchaseThenDeliverySaveAndNoDuplicates}
+[2026.12.01-11.48.56:684][343]LogAutomationController: Display: Test Completed. Result={Success} Name={TransportFailureKeepsGoodsAndRetryDoesNotBuy} Path={CoI.UI09.TransportFailureKeepsGoodsAndRetryDoesNotBuy}
+Passed 15 tests after final UI/test changes.

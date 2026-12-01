@@ -1,0 +1,7 @@
+[2026.12.01-11.48.40:331][305]LogAutomationController: Display: Test Completed. Result={Success} Name={CarriedBuyChargedAtNewBudgetBoundary} Path={CoI.AP095c.CarriedBuyChargedAtNewBudgetBoundary}
+[2026.12.01-11.48.40:413][308]LogAutomationController: Display: Test Completed. Result={Success} Name={MarkupAffectsRenewedOffersAndKeepsPriority} Path={CoI.AP095c.MarkupAffectsRenewedOffersAndKeepsPriority}
+[2026.12.01-11.48.40:503][311]LogAutomationController: Display: Test Completed. Result={Success} Name={PartialCancelExactExpiryPauseAndSpeed} Path={CoI.AP095c.PartialCancelExactExpiryPauseAndSpeed}
+[2026.12.01-11.48.40:592][314]LogAutomationController: Display: Test Completed. Result={Success} Name={PlanningMeasurement} Path={CoI.AP095c.PlanningMeasurement}
+[2026.12.01-11.48.40:592][314]LogAutomationController: MARKET_MEASUREMENT hours=19 first_id=auto.1 original_status=open sequences_h1=7 sequences_h19=8 orders=8 step_us=46 snapshot_us=96
+[2026.12.01-11.48.40:676][317]LogAutomationController: Display: Test Completed. Result={Success} Name={SpoilageShrinksSalesWithoutPhantomTrade} Path={CoI.AP095c.SpoilageShrinksSalesWithoutPhantomTrade}
+Passed 5 AP09.5c tests.
