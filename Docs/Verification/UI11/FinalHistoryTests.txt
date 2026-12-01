@@ -1,0 +1,4 @@
+[2026.12.01-13.50.26:674][301]LogAutomationController: Display: Test Completed. Result={Success} Name={PanelNavigationDraftSafetyAndStableRows} Path={CoI.UI11.PanelNavigationDraftSafetyAndStableRows}
+[2026.12.01-13.50.26:716][304]LogAutomationController: Display: Test Completed. Result={Success} Name={ProjectionDedupPrivacyAndCompletion} Path={CoI.UI11.ProjectionDedupPrivacyAndCompletion}
+[2026.12.01-13.50.26:843][307]LogAutomationController: Display: Test Completed. Result={Success} Name={RealConstructionAndPurchaseSaveReplay} Path={CoI.UI11.RealConstructionAndPurchaseSaveReplay}
+Passed 3 UI11 tests, including explicit activity back navigation and map-location restoration.

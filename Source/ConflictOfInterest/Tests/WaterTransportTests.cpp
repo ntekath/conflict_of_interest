@@ -28,7 +28,7 @@ bool WaterFixture(FSimulation &S, FCoIGeoMapData &G, FString &E, bool Carrier = 
     }
     return S.Load(J, G, E);
 }
-FCommand Command(FSimulation &S, ECommandKind Kind)
+FCommand WaterCommand(FSimulation &S, ECommandKind Kind)
 {
     FCommand C;
     C.Kind = Kind;
@@ -39,7 +39,7 @@ FCommand Command(FSimulation &S, ECommandKind Kind)
 }
 FCommand Haul(FSimulation &S, const FString &Id = TEXT("water.test"))
 {
-    auto C = Command(S, ECommandKind::BookTransport);
+    auto C = WaterCommand(S, ECommandKind::BookTransport);
     auto &J = C.Transport;
     J.Id = Id;
     J.OwnerId = TEXT("company.player");
@@ -161,7 +161,7 @@ bool FWaterCancel::RunTest(const FString &)
     // Both commands execute before the first departure: rejection must not leak holds.
     auto Duplicate = Haul(S, TEXT("water.double"));
     TestTrue(TEXT("Queue duplicate"), S.Enqueue(Duplicate, E));
-    auto Cancel = Command(S, ECommandKind::CancelTransport);
+    auto Cancel = WaterCommand(S, ECommandKind::CancelTransport);
     Cancel.Transport.Id = J.Id;
     Cancel.Transport.OwnerId = J.OwnerId;
     TestTrue(TEXT("Queue cancel"), S.Enqueue(Cancel, E));
@@ -216,7 +216,7 @@ bool FWaterInvalid::RunTest(const FString &)
         return false;
     }
     Running.StepOnce();
-    auto Cancel = Command(Running, ECommandKind::CancelTransport);
+    auto Cancel = WaterCommand(Running, ECommandKind::CancelTransport);
     Cancel.Transport.Id = C.Transport.Id;
     Cancel.Transport.OwnerId = C.Transport.OwnerId;
     TestFalse(TEXT("No cancellation during sailing"), Send(Running, Cancel, E));

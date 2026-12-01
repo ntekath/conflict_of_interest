@@ -1,0 +1,2 @@
+240 paused refresh/tick frames: mean 25.72 us; table builds before/after 15/15
+Latest table build 1941.80 us; peak 8293.30 us. Single local measurement, not a portable benchmark.

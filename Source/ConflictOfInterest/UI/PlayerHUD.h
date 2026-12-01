@@ -5,6 +5,7 @@
 #include "Components/ComboBoxString.h"
 #include "Simulation/SimCore.h"
 #include "Simulation/SaveGame.h"
+#include "Simulation/Activities.h"
 #include "PlayerHUD.generated.h"
 class UVerticalBox;class UHorizontalBox;class UTextBlock;class UBorder;class UCanvasPanel;class UScrollBox;class UEditableTextBox;class UComboBoxString;
 struct FCoICityDetailState {bool Companies=false,Population=false,OwnFirst=false,NameDescending=false;FString CompanyId,GroupId;};
@@ -35,12 +36,26 @@ protected:
  virtual FReply NativeOnMouseButtonDown(const FGeometry&,const FPointerEvent&) override;
  virtual FReply NativeOnMouseWheel(const FGeometry&,const FPointerEvent&) override;
 private:
+ friend class FActivityWidgets;
  friend class FPurchaseWidgets;friend class FTradeMenuWidgets;friend class FSidePanelFlow;friend class FUIEndToEnd;friend class FMapHUDNavigation;friend class FBankWidgetFlow;friend class FCityDetailWidgets;
+ void BuildActivitiesPanel();void RefreshActivities(bool Reorder=false);void LayoutActivities(FVector2D,double,double);void ActivityDetail();bool ActivityAction(const FString&,const FString&);
+ bool ActivitiesExpanded=false;FString ActivityFilter,FocusedActivity;TArray<FString> ActivityOrder;TArray<CoISim::FActivityView> ActivityData;
+ double ActivityBottom=0.;uint64 ActivityBuildCount=0;
+ UPROPERTY() TObjectPtr<UBorder> ActivitiesPanel;
+ UPROPERTY() TObjectPtr<UVerticalBox> ActivitiesBody;
+ UPROPERTY() TObjectPtr<UVerticalBox> ActivitiesList;
+ UPROPERTY() TObjectPtr<UScrollBox> ActivitiesScroll;
+ UPROPERTY() TObjectPtr<UTextBlock> ActivitiesEmpty;
+ UPROPERTY() TObjectPtr<UCoIActionButton> ActivitiesToggle;
+ UPROPERTY() TObjectPtr<UCoIActionButton> ActivitiesFilterButton;
+ UPROPERTY() TMap<FString,TObjectPtr<UCoIActionButton>> ActivityButtons;
+ UPROPERTY() TMap<FString,TObjectPtr<UTextBlock>> ActivityTitles;
+ UPROPERTY() TMap<FString,TObjectPtr<UTextBlock>> ActivityDetails;
  TMap<FString,FCoICityDetailState> CityDetails;
  bool CompactCityDetails=true;
  TArray<FString> TableColumns;
  uint64 TableBuildCount=0;double TableBuildMicros=0,PeakTableBuildMicros=0;
- struct FPanelVisit {FString View,City,Tab,Focus,Header;bool Region=false;TMap<FString,FString> Filters;float Scroll=0;};
+ struct FPanelVisit {FString View,City,Tab,Focus,Header,Activity;bool Region=false;TMap<FString,FString> Filters;float Scroll=0;};
  TArray<FPanelVisit> PanelHistory;
  TMap<FString,float> PanelScroll;
  FString PanelKey;

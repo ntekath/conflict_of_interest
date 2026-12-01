@@ -1,4 +1,4 @@
-﻿#include "PlayerHUD.h"
+#include "PlayerHUD.h"
 #include "PanelLayout.h"
 #include "Simulation/SimulationSubsystem.h"
 #include "Simulation/SimArchive.h"
@@ -20,6 +20,7 @@ UCoIPlayerHUD::FPanelVisit UCoIPlayerHUD::CapturePanel() const
     V.City = CityContext;
     V.Tab = CityTab;
     V.Focus = FocusedObject;
+    V.Activity = FocusedActivity;
     V.Header = HeaderDetail;
     V.Region = EntireRegion;
     for (const auto &Pair : Selected)
@@ -42,7 +43,8 @@ void UCoIPlayerHUD::RestorePanel(const FPanelVisit &V)
             Selected.Remove(K);
     for (const auto &Pair : V.Filters)
         Selected.Add(Pair);
-    BuildView(V.View);
+    if(V.View==TEXT("Aktivität"))ActivityAction(TEXT("activityOpen"),V.Activity);
+    else BuildView(V.View);
     if (WorkScroll)
         WorkScroll->SetScrollOffset(V.Scroll);
     if (!CityContext.IsEmpty())
@@ -57,7 +59,7 @@ void UCoIPlayerHUD::RestorePanel(const FPanelVisit &V)
 }
 bool UCoIPlayerHUD::PanelAction(const FString &Verb, const FString &Arg)
 {
-    const bool Navigate = Verb == TEXT("view") || Verb == TEXT("header") || Verb == TEXT("city") ||
+    const bool Navigate = Verb == TEXT("activityOpen") || Verb == TEXT("activityRelated") || Verb == TEXT("view") || Verb == TEXT("header") || Verb == TEXT("city") ||
                           Verb == TEXT("cityTab") || Verb == TEXT("globalView") || Verb == TEXT("selectedMarket") ||
                           Verb == TEXT("selectedStore") || Verb == TEXT("deliveryList") ||
                           Verb == TEXT("siteReports") || Verb == TEXT("event") || Verb == TEXT("notice") ||

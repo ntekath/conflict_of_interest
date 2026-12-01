@@ -252,11 +252,12 @@ void UCoIPlayerHUD::RefreshTrading()
     if (Tab == TEXT("running"))
     {
         Text(Body, TEXT("LAUFENDE GESCHÄFTE UND VERLAUF"), 14, true);
+        if(!FocusedObject.IsEmpty())Button(Body,TEXT("Alle eigenen Vorgänge anzeigen"),TEXT("allObjects"));
         int32 Count = 0;
         for (int32 Index = P.Businesses.Num() - 1; Index >= 0; --Index)
         {
             const auto &B = P.Businesses[Index];
-            if (!GoodMatches(B.GoodId) || !Location(B.StorageId))
+            if ((!FocusedObject.IsEmpty()&&FocusedObject!=B.Id&&FocusedObject!=B.OrderId) || !GoodMatches(B.GoodId) || !Location(B.StorageId))
                 continue;
             ++Count;
             const auto *W = Find(P.Stores, B.StorageId);
@@ -322,7 +323,7 @@ void UCoIPlayerHUD::RefreshTrading()
         Text(Body, TEXT("WEITERE EIGENE MARKTAUFTRÄGE"), 14, true);
         int32 Other = 0;
         for (const auto &O : P.Orders)
-            if (O.ActorId == P.ActorId && GoodMatches(O.GoodId) && Location(O.StorageId) &&
+            if (O.ActorId == P.ActorId && (FocusedObject.IsEmpty()||FocusedObject==O.Id) && GoodMatches(O.GoodId) && Location(O.StorageId) &&
                 !P.Businesses.ContainsByPredicate([&](const FTradeBusiness &B) { return B.OrderId == O.Id; }))
             {
                 ++Other;

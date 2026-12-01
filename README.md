@@ -4,7 +4,7 @@
 
 Spielbeginn 01.01.1913. Neue geografische Zielvorgabe: **Deutschland/Niederlande 1913**.
 Verbindlicher Entwurf: [Entwicklungsauftrag](Docs_DevelopmentBrief.md).
-Umgesetzt: **AP01 bis AP09.5c, UI01–UI03 sowie UI05–UI09 und MAP01 bis MAP05**.
+Umgesetzt: **AP01 bis AP09.5c, UI01–UI03, UI05–UI09, UI11 sowie MAP01 bis MAP05**.
 [MAP01](Docs/MAP01.md) legt 50 Regionen/Hubs, Quellen, Gewässer und die Integrationsfolge fest.
 Standard ist jetzt das [MAP03-Wirtschaftsszenario Deutschland/Niederlande](Docs/MAP03.md) mit 50 Regionen/Hubs, 150 Haushaltsgruppen und drei konfigurierbaren Startfirmen. Der Großer-Seen-US-Teststand bleibt separat als Regression spielbar.
 
@@ -126,3 +126,5 @@ Das [Spieler-HUD aus AP06](Docs/AP06.md) ersetzt das bisherige Diagnosepanel als
 [AP09.5b](Docs/AP09.5b.md): Standardgebäude ohne Grundstücksslots, Spezialressourcen mit sichtbaren Nutzungs-/Reservierungsmengen und weiterhin atomarer Baufinanzierung. Historischer AP09.5b-Stand: **Save-Version 14**, keine Migration.
 
 [AP09.5c](Docs/AP09.5c.md): stabile 24-Stunden-Offerten, 6-Stunden-Planung, korrekte Teilmengen/Verderbsrückzüge, verknüpfte neue Preispriorität und getrennte Diagnose. **Aktuelle Save-Version 15**, keine Migration.
+
+[UI11](Docs/UI11.md): rechte einklappbare Aktivitätenliste mit Baufortschritt, Kauf-/Abholbedarf, verknüpften Transporten, konkreten Blockaden und lesenden Details. Ausschließlich eigene bestehende Aufträge; sechs Spielstunden Abschlussanzeige, keine zusätzliche Queue oder Ereignisse. Saveformat bleibt 15.
