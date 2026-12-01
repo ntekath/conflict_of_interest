@@ -73,7 +73,7 @@ bool FSaveContinuation::RunTest(const FString &)
     Build.Investment.Action = TEXT("build");
     Build.Investment.DefinitionId = TEXT("build.warehouse");
     Build.Investment.CityId = TEXT("city.us.detroit");
-    Build.Investment.PlotId = TEXT("plot.city.us.detroit.warehouse.1");
+    Build.Investment.ResourceSiteId = TEXT("");
     TestTrue(TEXT("Construction queued"), A.Enqueue(Build, E));
     auto Buy = SaveCommand(A, ECommandKind::PlaceOrder);
     auto &O = Buy.Order;

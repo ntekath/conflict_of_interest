@@ -1,0 +1,1 @@
+[2026.12.01-11.07.07:226][266]LogAutomationController: MARKET_MEASUREMENT hours=19 first_id=auto.1 original_status=repriced sequences_h1=7 sequences_h19=29 orders=29 step_us=109 snapshot_us=175

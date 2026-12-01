@@ -369,7 +369,7 @@ bool FRetailBuild::RunTest(const FString &)
     C.Investment.CityId = TEXT("city.us.detroit");
     C.Investment.Action = TEXT("build");
     C.Investment.DefinitionId = TEXT("retail.build.food");
-    C.Investment.PlotId = TEXT("retail.plot.detroit.0");
+    C.Investment.ResourceSiteId = TEXT("");
     S.Enqueue(C, E);
     for (int H = 0; H < 24; ++H)
         S.StepOnce();

@@ -78,10 +78,6 @@ def main():
         # Finite paid logistics even at hubs without extractive resources.
         vehicle('vehicle.local.'+cid,local,cid)
         store('storage.service.'+cid,'company.services',cid)
-        for kind in ['warehouse','retail']:
-            d['BuildPlots'].append(dict(Id='plot.'+cid+'.'+kind,CityId=cid,Kind='warehouse',ResourceSiteId=''))
-        if 'farmland' in res:
-            d['BuildPlots'].append(dict(Id='plot.'+cid+'.farm',CityId=cid,Kind='facility',ResourceSiteId='site.'+cid+'.farmland'))
     for plant in config['plants']:
         home=city(plant['home']); sid='storage.'+plant['id']; owner=plant['owner']; kind=plant['kind']
         store(sid,owner,home)

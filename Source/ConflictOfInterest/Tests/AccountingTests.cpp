@@ -475,7 +475,7 @@ bool FCostConstruction::RunTest(const FString &)
     C.Investment.CityId = TEXT("city.us.detroit");
     C.Investment.Action = TEXT("build");
     C.Investment.DefinitionId = TEXT("build.warehouse");
-    C.Investment.PlotId = TEXT("plot.city.us.detroit.warehouse.1");
+    C.Investment.ResourceSiteId = TEXT("");
     QueueCost(S, C, E);
     S.StepOnce();
     S.StepOnce();

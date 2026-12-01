@@ -1,6 +1,6 @@
 # Conflict of Interest – Entwicklungsauftrag und Arbeitspakete
 
-Stand: 20.11.2026. AP01–AP08.6 sowie AP09.1–AP09.4 sind laut Projektinhaber umgesetzt. Der Code wurde hier nicht geprüft. Bankenplanung bleibt AP09.5; neue geografische Richtung siehe MAP01–MAP06. Kartenumstellung beginnt mit MAP01, ohne abgeschlossene Wirtschaftspakete neu zu bauen. AP09–AP16 sind ausgearbeitete Erstentwürfe zur späteren Verfeinerung durch den Projektinhaber. Keine erneute Implementierung abgeschlossener Pakete. Dieser Plan ersetzt die frühere Folge AP08.7/AP09–AP12.
+Stand: 01.12.2026. AP01–AP08.6 und AP09 bis einschließlich AP09.5a sowie UI01–UI09 und MAP01–MAP05 sind laut Projektinhaber umgesetzt. Der Code wurde für diese Überarbeitung nicht geprüft. Der Code wurde hier nicht geprüft. Neue Ergänzungen: AP09.5b Bau ohne Grundstücksslots, AP09.5c stabile Marktangebote sowie UI11–UI14 für Aktivitäten, Bedienung und Marktüberblick. Abgeschlossene Funktionen gezielt erweitern. AP09–AP16 sind ausgearbeitete Erstentwürfe zur späteren Verfeinerung durch den Projektinhaber. Keine erneute Implementierung abgeschlossener Pakete. Dieser Plan ersetzt die frühere Folge AP08.7/AP09–AP12.
 
 ## Inhaltsverzeichnis und Arbeitsstand
 
@@ -13,8 +13,10 @@ Stand: 20.11.2026. AP01–AP08.6 sowie AP09.1–AP09.4 sind laut Projektinhaber 
 | AP09.2 | Bevölkerung, Beschäftigung und Einkommen | Umgesetzt |
 | AP09.3 | Geschäfte und Konsumentenentscheidungen | Umgesetzt |
 | AP09.4 | Kostenrechnung und aufschlagsbasierte Preise | Umgesetzt |
-| AP09.5 | Banken, Kredite und Geldmenge | Entwurf |
-| AP09.5a | Öffentliche Einkommen und minimaler Staatshaushalt | Neu, vor Langzeittest |
+| AP09.5 | Banken, Kredite und Geldmenge | Umgesetzt |
+| AP09.5a | Öffentliche Einkommen und minimaler Staatshaushalt | Umgesetzt |
+| AP09.5b | Bauen ohne Grundstücksslots und transparente Standortvoraussetzungen | Neu |
+| AP09.5c | Stabile Marktangebote und Entscheidungsintervalle | Neu, vor Marktübersicht |
 | AP09.6 | Wirtschaftlicher Langzeittest | Entwurf |
 | AP10 | Konzernnetz und vollständiger Aufbauspieltest | Entwurf; ersetzt AP08.7 |
 | AP11.1 | Konzernstrategien und lokale Geschäftsführung | Entwurf |
@@ -27,12 +29,19 @@ Stand: 20.11.2026. AP01–AP08.6 sowie AP09.1–AP09.4 sind laut Projektinhaber 
 | AP15 | Gesamtprüfung und Auslieferung | Entwurf |
 | AP16 | Skalierung und Parallelisierung | Entwurf |
 | MAP01–MAP06 | Eigene Kartenplanung: Deutschland/Niederlande 1913, Verwaltungsregionen, Stadthubs und Wassertransport | Neu; vor geografisch abhängigen Erweiterungen |
-| UI01–UI06 | Bestehendes UI-Kapitel; UI05 laut Projektinhaber umgesetzt, UI06 Gesamtprüfung offen | Vorhandene Funktionen bewahren |
-| UI07–UI10 | Seitliche Panels, Handelsmenü, Kauf-/Transportablauf und Logistikübersicht | Neue Ergänzungen; danach UI06 abschließend prüfen |
+| UI01–UI09 | Laut Projektinhaber umgesetzt | Nicht erneut bauen |
+| UI10 | Logistikübersicht und Gesamtintegration | Abschluss prüfen |
+| UI11–UI14 | Aktivitäten, direkte Regionsbedienung, globale Warentabelle und Markt-Kartenlayer | Neue Ergänzungen |
 
 **Leseregel:** Die allgemeinen Leitlinien und die neuen AP09–AP16 beschreiben das Zielmodell. AP01–AP08.6 bleiben als Implementierungshistorie erhalten. Ältere Aussagen darin zu direkten Haushaltskäufen, mehreren Städten pro Region, fixer Geldmenge oder noch fehlenden Funktionen sind kein Auftrag, die neue Zielarchitektur zu umgehen. AP09.1 erfasst die tatsächlichen Abweichungen im Code. Paketnummern außerhalb der historischen Abschnitte folgen ausschließlich diesem Inhaltsverzeichnis.
 
 **Übergreifend:** Neue Zustände und Befehle erhalten im jeweiligen Paket Save-/Load-Unterstützung, Diagnose, relevante Invariantentests und Messpunkte. Keine Aufschiebung dieser Grundlagen bis AP15/AP16. Keine politische oder krisenbedingte Reparatur eines noch nicht funktionierenden Normalbetriebs.
+
+## Ergänzungen vom 01.12.2026 – verbindlicher Vorrang
+
+Normale Gebäude benötigen keine begrenzten Grundstücksslots (AP09.5b). Angebotsgültigkeit und Marktplanung folgen AP09.5c. UI11–UI14 erweitern die umgesetzten UI01–UI09. Frühere widersprechende Bauplatz-/Aktualisierungsvorgaben sind historische Implementierungsbeschreibung und werden gezielt ersetzt, nicht erneut unverändert implementiert. UI10 und MAP06 bleiben eigene Abschluss-/Integrationspakete, soweit noch offen. Keine Altspielstandmigration.
+
+Empfohlene Folge für diese Ergänzungen: AP09.5b → AP09.5c; UI11 kann unabhängig begonnen werden, danach UI12 → UI13 → UI14. Keine neue Gesamtwirtschaftsengine bauen.
 
 ## Masterprompt für Codex
 
@@ -879,9 +888,62 @@ Diese Pakete erweitern die vorhandene Wirtschaft. Keine zweite Simulation, keine
 - Leerer Haushalt ohne Kreditspielraum erzeugt nachvollziehbare Kürzung/Rückstand, keine versteckte Geldquelle.
 - Mit und ohne öffentliche Einkommen können frische Vergleichsszenarien ohne Änderung der privaten Wirtschaftsregeln getestet werden.
 
+### AP09.5b – Bauen ohne Grundstücksslots
+
+**Voraussetzung:** Bestehender Assetbau, Stadthubs und Ressourcenmodell. Kein Neuaufbau des Bausystems.
+
+**Ziel:** Kapital, Bauzeit und wirtschaftlich relevante Standortvoraussetzungen ersetzen unsichtbare Bauplatzkontingente.
+
+**Aufgaben**
+- Pflichtauswahl „Physischer Bauplatz“ sowie vorab begrenzte generische Bauplatzlisten für Lager, Geschäfte und normale Fabriken entfernen.
+- Stadt/Hub und Assettyp bestimmen den Standort. Technische Standort-/Asset-ID bei Auftrag erzeugen; keine wirtschaftlich knappe Grundstücksressource für Standardgebäude.
+- Bestehende Assetorte erhalten, soweit für Logistik nötig; keine Umstellung zu kostenlosen Ortswechseln.
+- Regionale Grundstücks-/Erschließungskosten dürfen als offengelegter Anteil der Baukosten verbleiben, ohne Grundstücksauswahl.
+- Fachliche Grenzen getrennt erhalten: Landwirtschaft braucht geeignete verfügbare Fläche, Mine erschließbares Vorkommen/Förderrecht, Fischerei geeigneten Gewässerzugang, Hafen Wasseranschluss.
+- Fläche/Vorkommen/Rechte als ausdrücklich sichtbare Mengen oder Voraussetzungen darstellen: gesamt, genutzt, reserviert, verfügbar und Bedarf des Bauvorhabens.
+- Standardgebäude begrenzen sich durch Geld/Bauzeit sowie anschließende Arbeitskräfte, Inputversorgung, Kosten und Nachfrage; keine versteckte Ersatzobergrenze einführen.
+- Baudialog: Asset, Größe/Ausbaustufe, Baukosten, laufende Kosten, Bauzeit, Voraussetzungen, Bestätigung.
+- Auftrag reserviert Geld und tatsächlich benötigte Spezialressourcen atomar. Gleichzeitige Minen-/Farmprojekte können keine Rechte doppelt belegen.
+- Vorschau nicht wegen bloß neuer Snapshot-/Schrittnummer ungültig machen. Gleiche relevante Bedingungen bleiben bestätigbar; höhere Kosten/geänderte autorisierte Bedingungen erfordern aktualisierte Bestätigung.
+- Ausführung validiert erneut; Geldmangel/Ressourcenverlust erklärt konkret und hinterlässt keine Teilbuchungen.
+- Alte generische Bauplatzdaten aus neuem Szenario entfernen oder als nicht begrenzende technische Orte behandeln. Keine Altspielstandmigration.
+
+**Abnahme**
+- Zwei normale Lager sind bei Finanzierung baubar, auch ohne vorab angelegte Slots.
+- Farm/Mine ohne passende Ressourcen bleibt mit sichtbarer Ursache gesperrt.
+- Fortschritt, Kosten, Aufträge und Fertigstellung verwenden das bestehende Bausystem.
+- Neue Simulationsstunde allein sperrt die Vorschau nicht.
+- Gleiche Spezialressource wird bei konkurrierenden Bauaufträgen nicht doppelt vergeben.
+
+### AP09.5c – Stabile Angebote, Gültigkeit und Entscheidungsrhythmen
+
+**Voraussetzung:** AP09.4/AP09.5a sowie vorhandene Marktaufträge/Reservierungen.
+
+**Ziel:** Handel zeigt echte langlebige Aufträge statt pro Frame/Schritt neu erzeugter Angebotslisten.
+
+**Aufgaben**
+- Erst prüfen/messen: Wo werden Entscheidungen, Aufträge, Snapshots und Widgets tatsächlich aktualisiert? Abgehacktes UI nicht ungeprüft als Frameproblem behandeln.
+- Angebote besitzen stabile Auftrags-ID, CreatedAtStep, ExpiresAtStep, feste Preis-/Lieferbedingungen, Restmenge und Status.
+- Gültigkeit in Spielzeit konfigurieren; Startwert z. B. 24 Spielstunden. NPC-Handelsplanung z. B. alle 6 Spielstunden, Produktions-/Konsumregeln behalten ihre passenden Intervalle. Werte sind Balancingvorschläge, nicht historische Vorgaben.
+- Unveränderten Auftrag bis Ablauf weiterführen, nicht bei jeder Neubewertung abbrechen/neu anlegen. Neue Planungsentscheidung berücksichtigt offene Restmenge und vorhandene Reservierungen.
+- Preisänderung als explizites Ersetzen/Stornieren mit verknüpfter neuer ID und neuer Preis-Zeit-Priorität; keine heimliche Preisänderung einer bereits bestätigten Offerte.
+- Teilfüllung/Verkauf reduziert Restmenge; Storno, Ablauf und Unverfügbarkeit bleiben möglich. Laufzeit garantiert weder Ware noch exklusive Verfügbarkeit für den Betrachter.
+- Ablauf an eindeutiger Schrittgrenze prüfen, vor Matching abgelaufene Aufträge ausschließen; Geld/Warenreservierungen genau einmal freigeben.
+- Physisch reservierte verderbliche Ware nach Verderb geordnet in der verkaufbaren Menge reduzieren und freigeben; keine Phantomangebote.
+- UI zeigt Restgültigkeit, Status und Bedingungen. Änderungen an ausgewähltem Auftrag erklären; Auswahl nach ID halten, nicht nach Listenindex.
+- Eigenes aktives Angebot bleibt ebenfalls bestehen und darf explizit storniert werden. Preisaufschlag steuert neue/erneuerte Offerten; bestehende Vertragspreise nicht rückwirkend ändern.
+- Tests und Diagnose trennen Entscheidungsintervall, Auftragshistorie und Bildschirmaktualisierung. Aktuelle Saveversion erhält IDs, Restlaufzeit und Fälligkeiten.
+
+**Abnahme**
+- Bei unveränderten Bedingungen bleibt Auftrag über mehrere Simulations-/Planungsschritte identisch.
+- Teilkauf, Storno und exakter Ablauf geben korrekte Restmenge/Reservierungen; abgelaufene Angebote handeln nicht weiter.
+- Neuer Preis verliert alte Zeitpriorität; mehrere NPCs erstellen keine doppelten Vollbedarfsaufträge.
+- Pause hält Angebotslaufzeit an, Zeitbeschleunigung verwendet dieselbe Spielzeit.
+- Restgültigkeit ist keine Reservierungszusage; bestätigte Käufe werden weiter zentral validiert.
+
 ### AP09.6 – Wirtschaftlicher Langzeittest
 
-**Voraussetzung:** AP09.5a.
+**Voraussetzung:** AP09.5a–AP09.5c.
 
 **Ziel:** Ein geschlossener, erklärbarer Normalbetrieb vor Konzernspiel, Politik und Krisen.
 
@@ -997,7 +1059,6 @@ Die Unterpakete erweitern dieselben Unternehmen aus AP09. Keine neue Population 
 **Voraussetzung:** AP11.3.
 
 **Ziel:** Lokale Firmen sind reguläre Partner und kaufbare Unternehmen, nicht ausschließlich verdrängbare Konkurrenz.
-
 **Aufgaben**
 - Kleine Firmen erhalten explizite endliche Eigentümer-/Verkäuferkonten. Verkaufsbereitschaft nach Ertrag, Risiken, Perspektive und Angebot bewerten; Ablehnung ist möglich.
 - Übernahmeansicht mit freigegebenem Prüfbericht für Assets, Bestand, Geld, Schulden, Beschäftigung, Verträge und offene Verpflichtungen.
@@ -1340,6 +1401,99 @@ Die folgenden Vorgaben präzisieren ältere HUD- und Stadtansichtsvorgaben. Vorh
 - Karte bleibt neben Panels nutzbar; eigene/fremde Datenzugriffe sind korrekt.
 - Wiederkehrende Lieferungen, Investitionen und alle UI05-Details funktionieren nach dem Umbau.
 - UI06 gilt erst nach Prüfung des neuen Layouts und Handelsablaufs als abschließend bestanden.
+
+### UI11 – Aktivitätenübersicht für laufende Vorhaben
+
+**Voraussetzung:** Bestehende Bau-, Handels- und Transportaufträge; UI07–UI09.
+
+**Ziel:** Spieler sieht sein aktuelles Handeln, ohne nacheinander jede Stadt zu öffnen.
+
+**Aufgaben**
+- Rechte, einklappbare Aktivitätenliste auf der Karte, über der Karte ohne linkes Hauptpanel zu ersetzen. Auf geringer Breite als aufrufbare kompakte Liste, Karte nicht vollständig zubauen.
+- Kategorien Bau/Ausbau, Handel/Abholung, Transporte und Handlungsbedarf.
+- Eintrag mit Asset/Ware, Ort bzw. Quelle/Ziel, Status, relevanter Menge, Fortschritt und erwarteter Fertigstellung/Ankunft.
+- Nur reale Aufträge der PlayerCompanyId. Gruppierungs-/Filteroptionen; doppelte Darstellung desselben verknüpften Vorgangs vermeiden.
+- Aktivitäten sind eine lesende Sicht auf bestehende Zustände, keine zweite Auftragsqueue. Meldungen bleiben Historie diskreter Ereignisse.
+- Klick öffnet Detail/Handelsvorgang und markiert Region. Kein automatischer Neuauftrag.
+- Blockierte Vorhaben nennen konkrete Ursache/Aktion; erledigte Einträge nach definierter kurzer Anzeige in Meldungs-/Verlauf wechseln.
+- Reihenfolge stabil: Handlungsbedarf zuerst, danach Fälligkeit und ID; kein permanentes Umsortieren während Bedienung.
+
+**Abnahme**
+- Laufender Bau ist unmittelbar auffindbar, zeigt Fortschritt und öffnet sein Detail.
+- „Gekauft – Abholung erforderlich“ bleibt sichtbar bis abgewickelt.
+- Liste nach Laden korrekt aus bestehenden Aufträgen rekonstruiert; keine Doppelereignisse.
+- Fremde private Vorhaben erscheinen nicht.
+
+### UI12 – Direkte Regionswahl und ruhige Aktualisierung
+
+**Voraussetzung:** UI07–UI09; Messung aus AP09.5c für Marktaktualisierung nutzen.
+
+**Aufgaben**
+- Normaler Klick auf Region oder Hub öffnet/aktualisiert automatisch das linke Stadtpanel mit zugehöriger Übersicht. Kein zusätzlicher Bestätigungsklick.
+- Expliziter Ziel-/Quellauswahlmodus im Handel hat Vorrang: Kartenklick füllt das gewählte Feld, öffnet nicht die Stadt. Modus sichtbar mit Abbruchmöglichkeit.
+- Unbestätigte Entwürfe beim Kontextwechsel bewahren oder Abbruch abfragen; bestätigte Käufe nie still stornieren.
+- Widgetbaum-/Listen-Neuaufbau auf Tick und Snapshotwechsel prüfen. Geänderte Felder/Zeilen per ID aktualisieren, Widgets nicht pro Frame neu erzeugen.
+- Nur betroffene Daten aus veröffentlichten Zuständen übernehmen. Scrollposition, Fokus, Texteingaben, Auswahl und offene Details bewahren.
+- Angebote/Planung während Interaktion nicht automatisch umsortieren; Sortierung auf Nutzerwunsch bzw. klar kontrollierte Neuordnung. Neue/entfernte Zeilen nachvollziehbar darstellen.
+- Fortschritt visuell interpolieren; Buchungen bleiben Simulation. Anzeigeaktualisierung von wirtschaftlichen Entscheidungsintervallen trennen.
+- „Angebote · Planung · Geschäfte“ als kompakte Tabs statt drei volle breite Buttonzeilen. Filter kompakt; technische Schrittnummer in Diagnose.
+- Veraltete Preis-/Mengeninformation konkret anzeigen statt Dialog bei jedem Schritt zurückzusetzen.
+
+**Abnahme**
+- Regionsklick öffnet korrekten Hub, Zielauswahl bleibt im Handelsplan.
+- Eingabe, Scrollen und Angebotssichtung bei 1×/4×/16× bzw. vorhandenen Stufen bleiben stabil.
+- Neue Simulationsschritte zerstören keine Entwürfe.
+- Messung dokumentiert Häufigkeit von Widget-/Listenaufbau vor/nach Änderung. Keine behauptete Ursache ohne Codeprüfung.
+
+### UI13 – Globale Warentabelle und Handelschancen
+
+**Voraussetzung:** AP09.5c, UI08/UI09 und stabile Aktualisierung aus UI12.
+
+**Ziel:** Angebot und finanzierte Nachfrage aller bekannten Regionen für eine Ware vergleichen.
+
+**Kennzahlenvertrag**
+- Verkaufsangebot = Summe offener, gültiger, sichtbar veröffentlichter Verkaufsrestmengen mit realer Reservierung.
+- Kaufgesuch = Summe offener, gültiger, gedeckter B2B-Kaufrestmengen; noch nicht ausgeführte Menge. Keine unfinanzierten theoretischen Bestellungen.
+- Verkauf ab = niedrigster aktueller sichtbarer Verkaufspreis; Käufer bieten bis = höchstes aktuelles sichtbares Kauflimit. Jeweils verfügbare Menge zu diesem Preis im Detail zeigen.
+- Preise, Mengen und Qualität/Variante kompatibel filtern. Verschiedene Qualitätsstufen nicht als garantiert identische Ware behandeln.
+- Private Lagerbestände, interne Liefermengen und zukünftige Produktion nicht zusätzlich als Angebot zählen.
+- Bedarf und Versorgung bleiben getrennt: Haushalte kaufen ausschließlich in Geschäften; deren B2B-Beschaffung ist die Nachfrage. Haushaltsfehlbedarf nicht nochmals als B2B-Auftrag addieren.
+- Mengen sind aktueller Bestand offener Aufträge, kein Tagesumsatz. Gleicher Datenstand für alle Vergleichsregionen.
+
+**Aufgaben**
+- Im Handel globale Ware/Regionenübersicht anbieten, Standardfilter „alle bekannten Regionen“. Regionaler Filter bleibt sichtbar und zurücksetzbar.
+- Tabelle: Region/Hub, Verkaufsmenge, Kaufgesuche, Verkauf ab, Käufer bieten bis; optional Erreichbarkeit/Entfernung als Detail.
+- Sortieren nach Menge/Preis, Suche/Filter nach Land, Ware, Qualität und eigenen Fremdangeboten. Aktive Filter und fehlende Ergebnisse verständlich zeigen.
+- Keine Angebote = „–/Keine Angebote“, nicht Preis 0. Unbekannte Daten unterscheiden sich von bekannter Nullmenge.
+- Zeile öffnet regionalen Handel und übernimmt Filter; Quelle und Ziel markieren und als Vorschlag in bestehende Handelsplanung übernehmen.
+- Nur Preisunterschied als Bruttospanne darstellen. Transport, verfügbare Mengen, Zugangsrechte, Lager und Weiterverkaufsrisiko entscheiden erst im konkreten Plan.
+- Aggregationen pro veröffentlichtem Marktstand berechnen/cachen; kein weltweiter Scan pro Tabellenzeile und Frame.
+
+**Abnahme**
+- Region A 120 t Verkaufsrestmenge/20 t Kaufrestmenge und B 10/90 t werden exakt nach Daten angezeigt, ohne stille Nettierung.
+- Teilfüllung und Ablauf verändern globale und lokale Sicht konsistent.
+- Spieler findet Quelle/Ziel ohne jede Region einzeln anzuklicken.
+- Keine Offenlegung geheimer NPC-Bestände; keine garantierten Gewinne aus bloßen Richtpreisen.
+
+### UI14 – Angebots-/Nachfragelayer auf der Karte
+
+**Voraussetzung:** UI13; bestehende Kartenlayer wiederverwenden, MAP06 nicht neu voraussetzen.
+
+**Aufgaben**
+- Dieselbe Warenauswahl und Kennzahlenbasis wie UI13 verwenden.
+- Getrennte Modi Angebot, finanzierte B2B-Nachfrage, Haushaltsversorgung. Kein einziger missverständlicher „Mangel“-Wert.
+- Angebots-/Nachfrageintensität nach Menge mit während des Vergleichs stabiler erklärter Skala; lineare/logarithmische Darstellung konfigurieren, Einheit und Grenzen in Legende nennen.
+- Versorgung nach vorhandener tatsächlicher Bedarfserfüllung; „Kein Bedarf“, Nullangebot und fehlende Daten unterscheiden.
+- Hover zeigt Hub, Menge, relevante Preise und gültige öffentliche Aufträge/Anbieter im erlaubten Umfang. Klick folgt UI12 und eröffnet Stadt; Aktion Handel übernimmt Ware/Region.
+- Aktive Layerfilter bei Stadt-/Handelwechsel erhalten. Nicht bei jedem Preisschritt Karte neu erzeugen; nur betroffene Regionsfarben ändern.
+- Quelle/Ziel und optionale Routenplanung ergänzend markieren, ohne fremde private Aktivitäten offenlegen.
+- UI06/UI10-Regressionsprüfung für rechten Aktivitätenbereich, linkes Panel, Kartenlegende und freie Kartenfläche wiederholen.
+
+**Abnahme**
+- Karte und Tabelle liefern für Ware/Region bei gleichem Snapshot identische Werte.
+- Finanzierter Kaufbedarf und arme unterversorgte Haushalte sind visuell nicht verwechselt.
+- Viele Regionen bleiben ohne ständiges Anklicken vergleichbar; Preis-/Mengen-Tooltips sind lesbar.
+- Layerwahl/Animation ändert keine wirtschaftliche Entscheidung oder Buchung.
 
 ## 6. Karte und geografisches Transportmodell – MAP01 bis MAP06
 

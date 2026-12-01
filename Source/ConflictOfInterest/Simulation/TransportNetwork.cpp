@@ -23,7 +23,7 @@ bool Years(int64 A, int64 B)
 {
     return A >= 1800 && B <= 2200 && A <= B;
 }
-template <class T> bool Unique(const TArray<T> &Rows)
+template <class T> bool NetworkUnique(const TArray<T> &Rows)
 {
     TSet<FString> Ids;
     for (const auto &R : Rows)
@@ -67,7 +67,7 @@ bool ValidateTransportNetwork(const FDefinitions &D, FString &Error)
     FDateTime Date;
     if (!FDateTime::ParseIso8601(*(N.Date + TEXT("T00:00:00Z")), Date) || N.Date.Len() != 10 || N.Nodes.Num() > 512 ||
         N.Edges.Num() > 2048 || N.Ports.Num() > 64 || N.Access.Num() > 64 || N.Evidence.Num() > 128 ||
-        !Unique(N.Nodes) || !Unique(N.Edges) || !Unique(N.Ports) || !Unique(N.Access) || !Unique(N.Evidence))
+        !NetworkUnique(N.Nodes) || !NetworkUnique(N.Edges) || !NetworkUnique(N.Ports) || !NetworkUnique(N.Access) || !NetworkUnique(N.Evidence))
         return Fail(TEXT("Datum, Umfang oder IDs ungültig"));
     TSet<FString> Countries, Hubs;
     for (const auto &R : D.Regions)

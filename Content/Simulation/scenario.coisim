@@ -648,6 +648,17 @@
     ],
     "Construction": [
       {
+        "Id": "build.factory",
+        "Name": "Werkzeugfabrik",
+        "Kind": "facility",
+        "TypeId": "facility_type.tools",
+        "StorageTypeId": "warehouse.player",
+        "FromTypeId": "",
+        "ProviderAccountId": "account.company.external",
+        "CostCents": 600000,
+        "DurationHours": 48
+      },
+      {
         "Id": "build.farm",
         "Name": "Nahrungsbetrieb mit Betriebslager",
         "Kind": "facility",
@@ -657,6 +668,17 @@
         "ProviderAccountId": "account.company.external",
         "CostCents": 600000,
         "DurationHours": 48
+      },
+      {
+        "Id": "build.mine",
+        "Name": "Erzmine",
+        "Kind": "facility",
+        "TypeId": "facility_type.ore",
+        "StorageTypeId": "warehouse.player",
+        "FromTypeId": "",
+        "ProviderAccountId": "account.company.external",
+        "CostCents": 500000,
+        "DurationHours": 72
       },
       {
         "Id": "build.warehouse",
@@ -714,128 +736,7 @@
         "DurationHours": 24
       }
     ],
-    "BuildPlots": [
-      {
-        "Id": "plot.city.us.chicago.farm",
-        "CityId": "city.us.chicago",
-        "Kind": "facility",
-        "ResourceSiteId": "site|city.us.chicago|farmland"
-      },
-      {
-        "Id": "plot.city.us.chicago.warehouse.1",
-        "CityId": "city.us.chicago",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "plot.city.us.chicago.warehouse.2",
-        "CityId": "city.us.chicago",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "plot.city.us.cleveland.farm",
-        "CityId": "city.us.cleveland",
-        "Kind": "facility",
-        "ResourceSiteId": "site|city.us.cleveland|farmland"
-      },
-      {
-        "Id": "plot.city.us.cleveland.warehouse.1",
-        "CityId": "city.us.cleveland",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "plot.city.us.cleveland.warehouse.2",
-        "CityId": "city.us.cleveland",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "plot.city.us.detroit.farm",
-        "CityId": "city.us.detroit",
-        "Kind": "facility",
-        "ResourceSiteId": "site|city.us.detroit|farmland"
-      },
-      {
-        "Id": "plot.city.us.detroit.warehouse.1",
-        "CityId": "city.us.detroit",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "plot.city.us.detroit.warehouse.2",
-        "CityId": "city.us.detroit",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "plot.city.us.pittsburgh.farm",
-        "CityId": "city.us.pittsburgh",
-        "Kind": "facility",
-        "ResourceSiteId": "site|city.us.pittsburgh|farmland"
-      },
-      {
-        "Id": "plot.city.us.pittsburgh.warehouse.1",
-        "CityId": "city.us.pittsburgh",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "plot.city.us.pittsburgh.warehouse.2",
-        "CityId": "city.us.pittsburgh",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "retail.plot.chicago.0",
-        "CityId": "city.us.chicago",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "retail.plot.chicago.1",
-        "CityId": "city.us.chicago",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "retail.plot.cleveland.0",
-        "CityId": "city.us.cleveland",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "retail.plot.cleveland.1",
-        "CityId": "city.us.cleveland",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "retail.plot.detroit.0",
-        "CityId": "city.us.detroit",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "retail.plot.detroit.1",
-        "CityId": "city.us.detroit",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "retail.plot.pittsburgh.0",
-        "CityId": "city.us.pittsburgh",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      },
-      {
-        "Id": "retail.plot.pittsburgh.1",
-        "CityId": "city.us.pittsburgh",
-        "Kind": "warehouse",
-        "ResourceSiteId": ""
-      }
-    ]
+    "BuildPlots": []
   },
   "InitialState": {
     "Step": 0,
